@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0a0a0a;
+  --bone: #f5f5f0;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Subtle grid background */
+body {
+  background-image:
+    linear-gradient(rgba(245, 245, 240, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 245, 240, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+}
+
+::selection {
+  background: #d9ff00;
+  color: #0a0a0a;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+  border-left: 2px solid #2a2a2a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border: 2px solid #0a0a0a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9ff00;
+}
+
+/* Markdown output styling */
+.prose-brut {
+  color: #f5f5f0;
+}
+.prose-brut h1, .prose-brut h2, .prose-brut h3, .prose-brut h4 {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 1.5em 0 0.5em;
+  color: #f5f5f0;
+  border-bottom: 2px solid #2a2a2a;
+  padding-bottom: 0.25em;
+}
+.prose-brut h1 { font-size: 1.5em; }
+.prose-brut h2 { font-size: 1.25em; color: #d9ff00; }
+.prose-brut h3 { font-size: 1.1em; color: #00ffaa; border-bottom: 0; }
+.prose-brut h4 { font-size: 1em; color: #ff7a00; border-bottom: 0; }
+.prose-brut p { margin: 0.75em 0; line-height: 1.6; }
+.prose-brut strong { color: #d9ff00; font-weight: 700; }
+.prose-brut em { color: #00ffaa; font-style: normal; text-decoration: underline; }
+.prose-brut code {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
+  color: #d9ff00;
+}
+.prose-brut pre {
+  background: #1a1a1a;
+  border: 2px solid #2a2a2a;
+  padding: 1em;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.prose-brut pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #f5f5f0;
+}
+.prose-brut ul, .prose-brut ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+.prose-brut li { margin: 0.25em 0; }
+.prose-brut ul li::marker { color: #d9ff00; content: '▸ '; }
+.prose-brut ol li::marker { color: #d9ff00; }
+.prose-brut blockquote {
+  border-left: 4px solid #d9ff00;
+  padding-left: 1em;
+  margin: 1em 0;
+  color: #a0a0a0;
+}
+.prose-brut hr {
+  border: 0;
+  border-top: 2px dashed #2a2a2a;
+  margin: 2em 0;
+}
+.prose-brut a { color: #00ffaa; text-decoration: underline; }
+.prose-brut table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+.prose-brut th, .prose-brut td {
+  border: 1px solid #2a2a2a;
+  padding: 0.5em;
+  text-align: left;
+}
+.prose-brut th { background: #1a1a1a; color: #d9ff00; }
+
+/* Severity highlight: any paragraph that opens with a CRITICAL/HIGH strong tag */
+.prose-brut h2 + p,
+.prose-brut p:first-of-type strong:first-child {
+  /* visual emphasis lives on the headings already */
+}
